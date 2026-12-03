@@ -1,0 +1,41 @@
+# fastlane — PinLab automated publishing.
+# Secrets are NEVER committed: supply them as CI secrets / App Store Connect API key.
+# Android: supply() uploads the AAB to Google Play (internal track first).
+# iOS: deliver() / pilot() uploads to TestFlight, then promote to the store.
+# Run locally only after `bundle install` and with the store accounts ready.
+
+default_platform(:android)
+
+platform :android do
+  desc "Build release AAB and upload to Google Play internal track"
+  lane :internal do
+    sh("flutter build appbundle --release")
+    supply(
+      track: "internal",
+      aab: "../build/app/outputs/bundle/release/app-release.aab",
+      skip_upload_metadata: true,
+      skip_upload_images: true,
+      skip_upload_screenshots: true
+    )
+  end
+
+  desc "Promote internal -> production (manual approval in Play Console)"
+  lane :promote_to_production do
+    supply(track: "internal", track_promote_to: "production", skip_upload_metadata: true,
+           skip_upload_images: true, skip_upload_screenshots: true)
+  end
+end
+
+platform :ios do
+  desc "Build and upload to TestFlight"
+  lane :beta do
+    build_app(workspace: "ios/Runner.xcworkspace", scheme: "Runner",
+              export_method: "app-store-connect")
+    pilot(skip_waiting_for_build_processing: true)
+  end
+
+  desc "Upload a TestFlight build to the App Store (after review notes are set)"
+  lane :release do
+    deliver(force: true, submit_for_review: false)
+  end
+end
