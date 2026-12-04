@@ -1,6 +1,7 @@
 /// On-device records stored in SQLite (`lib/services/local_database.dart`).
 /// All coordinates are plain WGS-84 degrees. Times are epoch milliseconds
 /// (local time, same convention as the rest of the app).
+library;
 
 class SavedLocation {
   final int? id;

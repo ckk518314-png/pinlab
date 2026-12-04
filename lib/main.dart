@@ -34,7 +34,7 @@ class _HomeScreenState extends State<HomeScreen> {
   int? _currentHistoryId;
   LatLng _pin = const LatLng(31.2304, 121.4737); // Shanghai, default
   bool _simulating = false;
-  bool _isPro = false; // TODO: wire to StoreKit / Google Play Billing
+  final bool _isPro = false; // TODO: wire to StoreKit / Google Play Billing
   int _remaining = 3;
   String _status = 'Ready. For developer/QA testing on your own test device only.';
 
