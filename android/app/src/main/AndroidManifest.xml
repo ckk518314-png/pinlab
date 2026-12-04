@@ -1,9 +1,16 @@
-<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools">
     <uses-permission android:name="android.permission.INTERNET" />
     <uses-permission android:name="android.permission.ACCESS_FINE_LOCATION" />
     <uses-permission android:name="android.permission.ACCESS_COARSE_LOCATION" />
-    <!-- Required for the documented mock-location developer pathway. -->
-    <uses-permission android:name="android.permission.ACCESS_MOCK_LOCATION" />
+    <!-- Required for the documented mock-location developer pathway.
+         PinLab is a developer/QA location-testing tool: mock location is
+         its core function, not an accident, so the MockLocation lint is
+         intentionally suppressed here. The app still only works when the
+         user picks PinLab under Developer options > Select mock location app. -->
+    <uses-permission
+        android:name="android.permission.ACCESS_MOCK_LOCATION"
+        tools:ignore="MockLocation" />
     <application
         android:label="PinLab"
         android:name="${applicationName}"
